@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jannatul Ferdouse Ratu | Environmental Researcher</title>
+<meta name="description" content="Jannatul Ferdouse Ratu, environmental researcher and urban planner from Bangladesh. Research in GIS and remote sensing, urban heat, climate vulnerability and climate-resilient urban planning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EE;
+    --ink: #1A1714;
+    --muted: #6B6560;
+    --accent: #2D5F8A;
+    --accent-light: #4A89BF;
+    --accent-warm: #C4853A;
+    --line: rgba(26,23,20,0.12);
+    --card-bg: #FFFFFF;
+    --tag-bg: #EAF2F8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(247,244,238,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+ .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+  }
+
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 2px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #EAF2F8 0%, #d4e8f5 50%, #c2ddf0 100%);
+  }
+
+  .hero-photo-ring {
+    position: relative;
+    z-index: 2;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 12px rgba(45,95,138,0.08), 0 0 0 24px rgba(45,95,138,0.04);
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+.hero-photo-placeholder{
+  width:280px;
+  height:280px;
+  overflow: hidden;
+  border-radius:50%;
+}
+
+.hero-photo-placeholder img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+}
+
+  .hero-photo-placeholder span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-float-card {
+    position: absolute;
+    background: white;
+    border: 1px solid var(--line);
+    padding: 1rem 1.4rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    z-index: 3;
+  }
+
+  .hero-float-card.card-1 {
+    bottom: 10%;
+    left: 6%;
+  }
+
+  .hero-float-card.card-2 {
+    top: 16%;
+    right: 6%;
+  }
+
+  .float-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .float-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .float-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-bio {
+    font-size: 1.08rem;
+    line-height: 1.9;
+    color: var(--ink);
+    font-weight: 300;
+  }
+
+  .about-bio p + p { margin-top: 1.2rem; }
+
+  .about-bio strong { font-weight: 500; color: var(--accent); }
+
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-item {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    background: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    color: var(--accent);
+    line-height: 1;
+    font-weight: 300;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: white; }
+
+  .edu-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .edu-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .edu-item:last-child { border-bottom: none; }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    padding-top: 0.25rem;
+  }
+
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-school {
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-detail {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .edu-badge {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.7rem;
+    background: var(--tag-bg);
+    color: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* ── RESEARCH ── */
+  #research { background: var(--cream); }
+
+  .research-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .research-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 2rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .research-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .research-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.09); }
+  .research-card:hover::after { transform: scaleX(1); }
+
+  .rc-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.7rem;
+  }
+
+  .rc-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+
+  .rc-period {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .rc-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── PUBLICATIONS ── */
+  #publications { background: white; }
+
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pub-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .pub-item:last-child { border-bottom: none; }
+
+  .pub-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--line);
+    font-weight: 300;
+    line-height: 1;
+    padding-top: 0.2rem;
+  }
+
+  .pub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 0.4rem;
+  }
+
+  .pub-authors {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .pub-authors strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .pub-venue {
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-style: italic;
+    margin-bottom: 0.6rem;
+  }
+
+  .pub-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .pub-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    background: var(--tag-bg);
+    color: var(--accent);
+    border-radius: 2px;
+  }
+
+  .pub-tag.highlighted {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* ── PUBLICATION GROUPS ── */
+  .pub-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 2.6rem 0 0.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+  }
+  .pub-group-title:first-child { margin-top: 0; }
+  .pub-group-title .count { color: var(--muted); }
+  .pub-venue a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .pub-doi { font-family: 'DM Mono', monospace; font-size: 0.72rem; font-style: normal; }
+
+  /* ── VISITOR MAP ── */
+  .visitors {
+    background: white;
+    border-top: 1px solid var(--line);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+  }
+  .visitors-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .visitors img { max-width: 100%; height: auto; }
+  .visitors-link {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.78rem;
+    color: var(--accent);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--cream); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 1.8rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+
+  .pc-icon {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background: var(--tag-bg);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.2rem;
+  }
+
+  .pc-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Change to 'contain' if you don't want the image cropped */
+}
+
+  .pc-icon iframe { width: 100%; height: 100%; border: 0; border-radius: 4px; }
+
+  .pc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .pc-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .pc-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 2px;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: white; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .skill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .skill-name {
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  .skill-bar-wrap {
+    width: 100px;
+    height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    border-radius: 2px;
+    animation: barGrow 1.2s ease forwards;
+  }
+
+  @keyframes barGrow {
+    from { width: 0; }
+  }
+
+  /* ── PROFESSIONAL EXPERIENCE ── */
+  #experience { background: white; }
+
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    margin-bottom: 0.2rem;
+  }
+
+  .exp-org {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.7rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1.1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--cream); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .gallery-item {
+    margin: 0;
+    background: white;
+    border: 1px solid var(--line);
+    padding: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .gallery-item:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+
+  .gallery-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--tag-bg);
+  }
+
+  .gallery-item figcaption {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted, #555);
+  }
+
+  .gallery-item figcaption strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink, #1a1a1a);
+    margin-bottom: 0.2rem;
+  }
+
+  @media (max-width: 1000px) { .gallery-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  #contact .section-title { color: var(--cream); }
+  #contact .section-num { color: var(--accent-light); }
+  #contact .section-header { border-color: rgba(247,244,238,0.12); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-tagline em { color: var(--accent-light); font-style: italic; }
+
+  .contact-sub {
+    font-size: 0.9rem;
+    color: rgba(247,244,238,0.55);
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(247,244,238,0.1);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent-light);
+    background: rgba(74,137,191,0.08);
+  }
+
+  .cl-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(74,137,191,0.15);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cl-icon svg { width: 18px; height: 18px; stroke: var(--accent-light); fill: none; stroke-width: 1.5; }
+
+  .cl-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(247,244,238,0.4);
+    display: block;
+    margin-bottom: 0.1rem;
+  }
+
+  .cl-value {
+    font-size: 0.9rem;
+    color: var(--cream);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(247,244,238,0.06);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(247,244,238,0.3);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { 
+    padding: 0.5rem 0.7rem; 
+    flex-direction: column; 
+    gap: 0rem;
+  }
+.nav-logo{font-size: 1rem; margin-bottom: 2px; line-height: 1;}
+  .nav-links { 
+    gap: 0.5rem; 
+    flex-wrap: wrap; 
+    justify-content: center;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .nav-links a {
+    font-size: 0.5rem; 
+    letter-spacing: 0.05em;
+  }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 1.5rem 3rem; }
+    .hero-right { height: 320px; }
+    .section-inner { padding: 4rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .research-grid, .projects-grid, .skills-grid, .gallery-grid { grid-template-columns: 1fr; }
+    .edu-item, .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  /* ── RATU ADDITIONS ── */
+  #achievements { background: var(--cream); }
+  .research-card .exp-bullets { margin-top: 0.6rem; }
+  .skills-grid .exp-bullets li strong { color: var(--ink); font-weight: 500; }
+  .pub-note { margin-top: 1.5rem; font-size: 0.85rem; color: var(--muted); }
+  .pub-note a { color: var(--accent); }
+  @media (max-width: 1000px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) { .skills-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Jannatul Ferdouse Ratu</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#experience">Experiences</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Environmental Researcher</div>
+    <h1 class="hero-name">
+      <em>Jannatul Ferdouse</em><br>Ratu
+    </h1>
+    <p class="hero-tagline">
+      Environmental researcher and urban planner from Bangladesh, working at the intersection of
+      remote sensing, GIS and climate-resilient urban planning.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">GIS &amp; Remote Sensing</span>
+      <span class="badge">Urban Heat</span>
+      <span class="badge">GeoAI</span>
+      <span class="badge">Climate Vulnerability</span>
+      <span class="badge">Urban Planning</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#publications" class="btn-outline">View Publications</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual"></div>
+    <div class="hero-photo-ring">
+      <div class="hero-photo-placeholder">
+        <img src="ratu.jpg" alt="Jannatul Ferdouse Ratu">
+      </div>
+    </div>
+    <div class="hero-float-card card-1">
+      <div class="float-label">Publications</div>
+      <div class="float-value">6</div>
+      <div class="float-sub">Papers</div>
+    </div>
+    <div class="hero-float-card card-2">
+      <div class="float-label">Currently</div>
+      <div class="float-value">MSc</div>
+      <div class="float-sub">Jahangirnagar University</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About Me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-bio fade-up">
+        <p>
+          I am an <strong>environmental researcher and urban planner</strong> from Bangladesh. I am currently pursuing a
+          <strong>Professional Masters in Environmental Sciences and Management</strong> at <strong>Jahangirnagar University</strong>,
+          after completing my <strong>Bachelor of Urban and Regional Planning (BURP)</strong> at
+          <strong>Rajshahi University of Engineering &amp; Technology (RUET)</strong>.
+        </p>
+        <p>
+          My work sits at the intersection of <strong>remote sensing, GIS and climate-resilient urban planning</strong>.
+          I study urban heat and land surface temperature, urban environmental quality, climate vulnerability and river
+          water pollution, using satellite data, <strong>Google Earth Engine</strong> and machine learning. For more than two
+          years I worked as an <strong>Assistant Urban Planner (GIS &amp; Remote Sensing)</strong> on LGED's Upazila Town Master
+          Plan Project, turning satellite, drone and field data into spatial databases, suitability analyses and planning
+          recommendations.
+        </p>
+        <p>
+          Highlights include a <strong>2026 journal article in <em>Geographies</em></strong> on multi-sensor downscaling of land
+          surface temperature for Dhaka; <strong>five conference papers</strong>; <strong>three research assistantships</strong> at RUET;
+          and the <strong>RUET Technical Scholarship</strong> (2020–2023).
+        </p>
+      </div>
+      <div class="about-stats fade-up">
+        <div class="stat-item">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Publications (1 Journal · 5 Conference)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Years as Assistant Urban Planner (GIS &amp; Remote Sensing)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Research Assistantships, Department of URP, RUET</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Upazila Town Master Plans Prepared (LGED)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-timeline">
+      <div class="edu-item fade-up">
+        <div class="edu-year">May 2026 – Ongoing</div>
+        <div>
+          <div class="edu-degree">Master's in Environmental Sciences and Management (Professional)</div>
+          <div class="edu-school">Jahangirnagar University, Savar, Dhaka, Bangladesh</div>
+          <div class="edu-detail">
+            Thesis area: Explainable GeoAI for urban heat mitigation in Dhaka (in progress)
+          </div>
+        </div>
+      </div>
+      <div class="edu-item fade-up">
+        <div class="edu-year">Jan. 2018 – Oct. 2023</div>
+        <div>
+          <div class="edu-degree">Bachelor of Urban and Regional Planning (BURP)</div>
+          <div class="edu-school">Rajshahi University of Engineering &amp; Technology, Bangladesh</div>
+          <div class="edu-detail">
+            Thesis: "Assessing River Water Pollution using Geospatial AI: A Case of Buriganga River"
+          </div>
+          <span class="edu-badge">Technical Scholarship 2020–2023</span>
+        </div>
+      </div>
+      <div class="edu-item fade-up">
+        <div class="edu-year">2017</div>
+        <div>
+          <div class="edu-degree">Higher Secondary Certificate</div>
+          <div class="edu-school">Nilphamari Govt. College, Bangladesh</div>
+          <div class="edu-detail">GPA: 5.00 / 5.00</div>
+          <span class="edu-badge">Science Group</span>
+        </div>
+      </div>
+      <div class="edu-item fade-up">
+        <div class="edu-year">2015</div>
+        <div>
+          <div class="edu-degree">Secondary School Certificate</div>
+          <div class="edu-school">Nilphamari Govt. Girls' High School, Bangladesh</div>
+          <div class="edu-detail">GPA: 5.00 / 5.00</div>
+          <span class="edu-badge">Science Group</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Research</h2>
+    </div>
+    <div class="research-grid">
+      <div class="research-card fade-up">
+        <div class="rc-org">Research Interests</div>
+        <div class="rc-role">Focus Areas</div>
+        <ul class="exp-bullets">
+          <li>Urban heat, land surface temperature and urban microclimate</li>
+          <li>Climate vulnerability and urban environmental quality assessment</li>
+          <li>River water quality and pollution monitoring with geospatial AI</li>
+          <li>Remote sensing, GIS and Google Earth Engine workflows</li>
+          <li>AI / machine learning for environmental and planning applications</li>
+          <li>Sustainable urban and regional planning; nature-based solutions</li>
+        </ul>
+      </div>
+      <div class="research-card fade-up">
+        <div class="rc-org">Masters Thesis · 2026 – Ongoing</div>
+        <div class="rc-role">Current Research</div>
+        <div class="rc-period">Jahangirnagar University, Bangladesh</div>
+        <p class="rc-desc">
+          Developing <strong>explainable GeoAI</strong> approaches for <strong>urban heat mitigation in Dhaka</strong>, combining
+          <strong>Landsat-derived land surface temperature</strong>, spectral indices and land-use data in <strong>Google Earth Engine</strong>.
+        </p>
+      </div>
+      <div class="research-card fade-up">
+        <div class="rc-org">Research Assistant · Mar. 2026 – Apr. 2026</div>
+        <div class="rc-role">Multi-Sensor Downscaling of Land Surface Temperature Using Sentinel-2 and Landsat 8: Evidence from Dhaka City</div>
+        <div class="rc-period">RUET · Supervisor: Md. Mostafizur Rahman, Ph.D.</div>
+        <p class="rc-desc">
+          Integrated <strong>Landsat 8 and Sentinel-2</strong> data in Google Earth Engine to produce <strong>10 m land surface
+          temperature maps</strong> of Dhaka City and identified <strong>urban microclimate zones</strong> from the downscaled LST.
+          Outcome: <strong>journal article in <em>Geographies</em> (2026)</strong>.
+        </p>
+      </div>
+      <div class="research-card fade-up">
+        <div class="rc-org">Research Assistant · Sep. 2024 – Jun. 2025</div>
+        <div class="rc-role">Urban Environmental Quality Assessment and Climate Vulnerability Indexing in Rajshahi City</div>
+        <div class="rc-period">RUET · Supervisor: Mst. Ilme Faridatul, Ph.D.</div>
+        <p class="rc-desc">
+          Built a multi-seasonal (dry and wet season) <strong>PCA-based Urban Environmental Quality Index (UEQI)</strong> from
+          integrated satellite data, and developed <strong>climate vulnerability indices (HSI, PWEVI)</strong> to locate areas where
+          residents face greater environmental stress.
+        </p>
+      </div>
+      <div class="research-card fade-up">
+        <div class="rc-org">Research Assistant · Nov. 2023 – Jan. 2024</div>
+        <div class="rc-role">Modeling Nature-Based Solutions to Address Climate Change Risks</div>
+        <div class="rc-period">RUET · Supervisor: Md. Mostafizur Rahman, Ph.D.</div>
+        <p class="rc-desc">
+          Conducted <strong>systematic literature reviews</strong> and analysed <strong>historical climate data</strong> to identify
+          long-term trends.
+        </p>
+      </div>
+      <div class="research-card fade-up">
+        <div class="rc-org">Undergraduate Thesis · 2022 – 2023</div>
+        <div class="rc-role">Assessing River Water Pollution using Geospatial AI: A Case of Buriganga River</div>
+        <div class="rc-period">BURP Thesis · RUET</div>
+        <p class="rc-desc">
+          Assessed <strong>water pollution in the Buriganga River</strong> using <strong>satellite data</strong> and
+          <strong>geospatial AI</strong> methods.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Publications</h2>
+    </div>
+    <div class="pub-list">
+      <div class="pub-group-title fade-up"><span>Journal Articles</span><span class="count">1</span></div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">J1</div>
+        <div>
+          <div class="pub-title">Multi-Sensor Downscaling of Land Surface Temperature Using Sentinel-2 and Landsat 8 Imagery: Evidence from Dhaka City, Bangladesh</div>
+          <div class="pub-authors">M. M. Rahman, <strong>J. F. Ratu</strong>, M. Kamruzzaman, M. A. Islam &amp; G. Szabó</div>
+          <div class="pub-venue"><em>Geographies</em>, vol. 6, no. 3, Art. no. 88 · 2026 · <span class="pub-doi">DOI: <a href="https://doi.org/10.3390/geographies6030088" target="_blank" rel="noopener">10.3390/geographies6030088</a></span></div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Published</span>
+            <span class="pub-tag">Land Surface Temperature</span>
+            <span class="pub-tag">Downscaling</span>
+            <span class="pub-tag">Sentinel-2</span>
+            <span class="pub-tag">Landsat 8</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-group-title fade-up"><span>Conference Papers</span><span class="count">5</span></div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C5</div>
+        <div>
+          <div class="pub-title">A GIS-Based Approach to Integrate Urban Open Space for Managing Urban Environment</div>
+          <div class="pub-authors"><strong>J. F. Ratu</strong> &amp; A. Attoza</div>
+          <div class="pub-venue">Int. Conf. on Planning, Architecture &amp; Civil Engineering (ICPACE 2021) · RUET, Rajshahi, Bangladesh · 2021</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Published</span>
+            <span class="pub-tag">GIS</span>
+            <span class="pub-tag">Urban Open Space</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C4</div>
+        <div>
+          <div class="pub-title">Land Readjustment Program for Pabna City of Bangladesh: An Application Towards Urban Regeneration</div>
+          <div class="pub-authors"><strong>J. F. Ratu</strong> &amp; S. Roy</div>
+          <div class="pub-venue">ICPACE 2021 · RUET, Rajshahi, Bangladesh · 2021</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Published</span>
+            <span class="pub-tag">Land Readjustment</span>
+            <span class="pub-tag">Urban Regeneration</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C3</div>
+        <div>
+          <div class="pub-title">Shaping Neighborhood Plan towards Sustainable and Prosperous Future: A Study of Paba, Rajshahi</div>
+          <div class="pub-authors"><strong>J. F. Ratu</strong> &amp; A. Attoza</div>
+          <div class="pub-venue">ICPACE 2021 · RUET, Rajshahi, Bangladesh · 2021</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Published</span>
+            <span class="pub-tag">Neighborhood Planning</span>
+            <span class="pub-tag">Sustainability</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C2</div>
+        <div>
+          <div class="pub-title">Rainwater Harvesting System: An Alternative Way of Water Supply</div>
+          <div class="pub-authors"><strong>J. F. Ratu</strong> &amp; A. Attoza</div>
+          <div class="pub-venue">5th Int. Conf. on Advances in Civil Engineering (ICACE-2020) · Chattogram, Bangladesh · 2021 · pp. 4–6</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Published</span>
+            <span class="pub-tag">Rainwater Harvesting</span>
+            <span class="pub-tag">Water Supply</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C1</div>
+        <div>
+          <div class="pub-title">An Assessment on the Housing Satisfaction of Padma Residential Area, Rajshahi</div>
+          <div class="pub-authors">A. Al Rakib, M. N. Rahman, S. Arpi, <strong>J. F. Ratu</strong>, F. Afroz, N. Hossain &amp; M. S. Zubayer</div>
+          <div class="pub-venue">1st Int. Student Research Conf. 2020 · University of Dhaka, Bangladesh · 2020</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Published</span>
+            <span class="pub-tag">Housing Satisfaction</span>
+          </div>
+        </div>
+      </div>
+      <p class="pub-note fade-up">Full list and citation metrics are available on <a href="https://scholar.google.com/citations?user=ul8Wb5wAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Experiences</h2>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item fade-up">
+        <div class="exp-period">Jan. 2024 – Mar. 2026</div>
+        <div>
+          <div class="exp-role">Assistant Urban Planner | GIS &amp; Remote Sensing</div>
+          <div class="exp-org">Sheltech Consultants (Pvt.) Ltd., Dhaka, Bangladesh</div>
+          <ul class="exp-bullets">
+            <li>Project: Upazila Town (Non-Municipal) Master Plan Preparation and Basic Infrastructure Development Project (UTMIDP), Local Government Engineering Department (LGED).</li>
+            <li>Prepared master plans for Atpara, Mithamoin, Monoharganj, Lalmai and Gowainghat Upazilas: built spatial databases, digital mouza maps and baseline datasets, and applied multi-criteria and network suitability analysis.</li>
+            <li>Built infrastructure and energy inventories from satellite imagery and drone data; managed geospatial data and documentation for plan preparation and review.</li>
+            <li>Led stakeholder consultations and spatial suitability analysis for the plan review and update of Nawabganj Upazila, Dhaka.</li>
+            <li>Prepared technical reports and presentations; supported livelihood, vulnerability and environmental assessments.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item fade-up">
+        <div class="exp-period">Nov. 2023 – Apr. 2026</div>
+        <div>
+          <div class="exp-role">Research Assistant | Department of Urban and Regional Planning</div>
+          <div class="exp-org">Rajshahi University of Engineering &amp; Technology, Bangladesh · Project-based appointments</div>
+          <ul class="exp-bullets">
+            <li>Supervisors: Md. Mostafizur Rahman, Ph.D. and Mst. Ilme Faridatul, Ph.D.</li>
+            <li>Multi-sensor downscaling of land surface temperature for Dhaka City (Mar.–Apr. 2026).</li>
+            <li>Urban environmental quality and climate vulnerability indexing for Rajshahi City (Sep. 2024 – Jun. 2025).</li>
+            <li>Modeling nature-based solutions to address climate change risks (Nov. 2023 – Jan. 2024).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Achievements</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="fade-up">
+        <div class="skill-group-title">Awards &amp; Scholarships</div>
+        <ul class="exp-bullets">
+          <li><strong>Technical Scholarship</strong> (2020–2023), RUET, for outstanding academic performance</li>
+          <li><strong>Bronze Award</strong>, Virtual Poster Competition (2020), Bangladesh Research and Innovation Society (BRIS)</li>
+          <li><strong>Education Board Scholarships</strong> (2009, 2012, 2015), Dinajpur Board</li>
+        </ul>
+      </div>
+      <div class="fade-up">
+        <div class="skill-group-title">Training &amp; Workshops</div>
+        <ul class="exp-bullets">
+          <li>International Geo-Informatics Summer School (2021), LIESMARS, Wuhan University, China</li>
+          <li>Workshop on Spatial Data Analysis and Mapping (2021), SuperMap Student Forum, Faculty of Geomatics, Sabaragamuwa University of Sri Lanka</li>
+          <li>Bangladesh Analytics Lab Boot-camp (2021), Preneurlab and Facebook Data for Good</li>
+          <li>Participant, Precise Energy Olympiad (2022)</li>
+        </ul>
+      </div>
+      <div class="fade-up">
+        <div class="skill-group-title">Skills &amp; Tools</div>
+        <ul class="exp-bullets">
+          <li><strong>GIS &amp; Remote Sensing:</strong> ArcGIS Pro, ArcMap, QGIS, Google Earth Engine, ENVI, ERDAS Imagine</li>
+          <li><strong>Programming &amp; Statistics:</strong> Python, R, JavaScript (GEE API), SPSS, STATA</li>
+          <li><strong>Design &amp; Documentation:</strong> AutoCAD, Adobe Illustrator, LaTeX, MS Word, Excel, PowerPoint</li>
+        </ul>
+      </div>
+      <div class="fade-up">
+        <div class="skill-group-title">Core Competencies</div>
+        <div class="pc-stack">
+          <span class="stack-tag">Environmental &amp; climate assessment</span>
+          <span class="stack-tag">Sustainable urban planning</span>
+          <span class="stack-tag">Satellite image processing</span>
+          <span class="stack-tag">GIS mapping</span>
+          <span class="stack-tag">Spatial database management</span>
+          <span class="stack-tag">Spatial &amp; statistical analysis</span>
+          <span class="stack-tag">Technical report writing</span>
+          <span class="stack-tag">Stakeholder &amp; project coordination</span>
+          <span class="stack-tag">Community fieldwork</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="skill-group-title">Languages</div>
+        <ul class="exp-bullets">
+          <li>Bangla (native)</li>
+          <li>English (professional)</li>
+          <li>Hindi (conversational)</li>
+        </ul>
+      </div>
+      <div class="fade-up">
+        <div class="skill-group-title">Extracurricular</div>
+        <ul class="exp-bullets">
+          <li>More than 50 certificates and awards in district, divisional and national competitions in drawing, poetry recitation, extempore speech and essay writing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="contact-tagline">
+          Open to <em>research collaborations</em><br>and graduate study.
+        </div>
+        <p class="contact-sub">
+          I am interested in research collaborations and graduate study opportunities in environmental remote sensing,
+          GeoAI, urban climate and sustainable planning. I welcome messages from faculty, researchers and practitioners
+          working in these areas.
+        </p>
+      </div>
+      <div class="contact-links fade-up">
+        <a href="mailto:ratujannatulferdouse@gmail.com" class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </div>
+          <div>
+            <span class="cl-label">Email</span>
+            <span class="cl-value">ratujannatulferdouse@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/jannatul-ferdouse-ratu/" class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <span class="cl-label">LinkedIn</span>
+            <span class="cl-value">linkedin.com/in/jannatul-ferdouse-ratu</span>
+          </div>
+        </a>
+        <a href="https://scholar.google.com/citations?user=ul8Wb5wAAAAJ&amp;hl=en" class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div>
+            <span class="cl-label">Google Scholar</span>
+            <span class="cl-value">Google Scholar profile</span>
+          </div>
+        </a>
+        <div class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <span class="cl-label">Address</span>
+            <span class="cl-value">Dhaka, Bangladesh</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Jannatul Ferdouse Ratu · All Rights Reserved</span>
+  <span>Dhaka, Bangladesh</span>
+</footer>
+
+<script>
+  // Scroll-triggered fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 120) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
